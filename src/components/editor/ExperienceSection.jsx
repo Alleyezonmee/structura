@@ -82,16 +82,16 @@ function ExperienceSection({ resumeId }) {
   };
 
   return (
-    <section style={{ marginTop: "32px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", marginBottom: "16px" }}>
-        <div>
-          <h2 style={{ margin: 0, fontSize: "1.25rem" }}>Experience</h2>
-          <label style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "8px", color: "#555", fontSize: "0.95rem" }}>
+    <div className="card" style={{ marginTop: "32px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <h2 className="card-header" style={{ margin: 0 }}>Experience</h2>
+          <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "#555", fontSize: "0.95rem" }}>
             <input type="checkbox" checked={isVisible} onChange={(event) => handleToggleVisible(event.target.checked)} />
-            Include this section in resume
+            Include in resume
           </label>
         </div>
-        <button type="button" onClick={handleAddEntry} style={{ padding: "8px 14px", cursor: "pointer" }}>
+        <button type="button" className="btn btn-primary" onClick={handleAddEntry}>
           Add Experience
         </button>
       </div>
@@ -101,62 +101,154 @@ function ExperienceSection({ resumeId }) {
       ) : null}
 
       {entries.map((entry) => (
-        <div key={entry.id} style={{ marginBottom: "24px", padding: "16px", border: "1px solid #e1e1e1", borderRadius: "8px" }}>
+        <div key={entry.id} className="card" style={{ marginBottom: "24px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
             <strong>Entry</strong>
             <button
               type="button"
+              className="btn btn-danger"
               onClick={() => handleRemoveEntry(entry.id)}
-              style={{ cursor: "pointer", background: "transparent", border: "none", color: "#d33", fontSize: "0.95rem" }}
             >
               Remove
             </button>
           </div>
 
-          <label style={{ display: "block", marginBottom: "12px" }}>
-            Company name
+          <div style={{ marginBottom: "12px", width: "100%" }}>
+            <label style={{
+              display: "block",
+              fontSize: "0.82rem",
+              color: "var(--color-text-secondary)",
+              marginBottom: "4px",
+              fontWeight: 500,
+            }}>
+              Company name
+            </label>
             <input
               type="text"
               value={entry.company}
               onChange={(event) => handleFieldChange(entry.id, "company", event.target.value)}
-              style={{ width: "100%", marginTop: "6px", padding: "8px", border: "1px solid #ccc", borderRadius: "6px" }}
+              style={{
+                display: "block",
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "8px 12px",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "0.95rem",
+                fontFamily: "inherit",
+                color: "var(--color-text-primary)",
+                outline: "none",
+              }}
+              onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+              onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
             />
-          </label>
+          </div>
 
-          <label style={{ display: "block", marginBottom: "12px" }}>
-            Role / Job Title
+          <div style={{ marginBottom: "12px", width: "100%" }}>
+            <label style={{
+              display: "block",
+              fontSize: "0.82rem",
+              color: "var(--color-text-secondary)",
+              marginBottom: "4px",
+              fontWeight: 500,
+            }}>
+              Role / Job Title
+            </label>
             <input
               type="text"
               value={entry.role}
               onChange={(event) => handleFieldChange(entry.id, "role", event.target.value)}
-              style={{ width: "100%", marginTop: "6px", padding: "8px", border: "1px solid #ccc", borderRadius: "6px" }}
+              style={{
+                display: "block",
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "8px 12px",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "0.95rem",
+                fontFamily: "inherit",
+                color: "var(--color-text-primary)",
+                outline: "none",
+              }}
+              onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+              onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
             />
-          </label>
+          </div>
 
-          <label style={{ display: "block", marginBottom: "12px" }}>
-            Location
+          <div style={{ marginBottom: "12px", width: "100%" }}>
+            <label style={{
+              display: "block",
+              fontSize: "0.82rem",
+              color: "var(--color-text-secondary)",
+              marginBottom: "4px",
+              fontWeight: 500,
+            }}>
+              Location
+            </label>
             <input
               type="text"
               value={entry.location}
               onChange={(event) => handleFieldChange(entry.id, "location", event.target.value)}
-              style={{ width: "100%", marginTop: "6px", padding: "8px", border: "1px solid #ccc", borderRadius: "6px" }}
+              style={{
+                display: "block",
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "8px 12px",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "0.95rem",
+                fontFamily: "inherit",
+                color: "var(--color-text-primary)",
+                outline: "none",
+              }}
+              onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+              onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
             />
-          </label>
+          </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
-            <label style={{ display: "block" }}>
-              Start Date
+          <div style={{ display: "flex", gap: "12px", width: "100%", marginBottom: "12px" }}>
+            <div style={{ flex: 1 }}>
+              <label style={{
+                display: "block",
+                fontSize: "0.82rem",
+                color: "var(--color-text-secondary)",
+                marginBottom: "4px",
+                fontWeight: 500,
+              }}>
+                Start Date
+              </label>
               <input
                 type="text"
                 value={entry.startDate}
                 onChange={(event) => handleFieldChange(entry.id, "startDate", event.target.value)}
                 placeholder="Month Year"
-                style={{ width: "100%", marginTop: "6px", padding: "8px", border: "1px solid #ccc", borderRadius: "6px" }}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  boxSizing: "border-box",
+                  padding: "8px 12px",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "var(--radius-sm)",
+                  fontSize: "0.95rem",
+                  fontFamily: "inherit",
+                  color: "var(--color-text-primary)",
+                  outline: "none",
+                }}
+                onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+                onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
               />
-            </label>
+            </div>
 
-            <label style={{ display: "block" }}>
-              End Date
+            <div style={{ flex: 1 }}>
+              <label style={{
+                display: "block",
+                fontSize: "0.82rem",
+                color: "var(--color-text-secondary)",
+                marginBottom: "4px",
+                fontWeight: 500,
+              }}>
+                End Date
+              </label>
               <input
                 type="text"
                 value={entry.endDate}
@@ -164,38 +256,80 @@ function ExperienceSection({ resumeId }) {
                 placeholder="Month Year"
                 disabled={entry.current}
                 style={{
+                  display: "block",
                   width: "100%",
-                  marginTop: "6px",
-                  padding: "8px",
-                  border: "1px solid #ccc",
-                  borderRadius: "6px",
-                  backgroundColor: entry.current ? "#f5f5f5" : "#fff",
+                  boxSizing: "border-box",
+                  padding: "8px 12px",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "var(--radius-sm)",
+                  fontSize: "0.95rem",
+                  fontFamily: "inherit",
+                  color: "var(--color-text-primary)",
+                  outline: "none",
+                  opacity: entry.current ? 0.5 : 1,
+                }}
+                onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+                onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
+              />
+            </div>
+          </div>
+
+          <div style={{ marginBottom: "12px", width: "100%" }}>
+            <label style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              fontSize: "0.82rem",
+              color: "var(--color-text-secondary)",
+              fontWeight: 500,
+              marginBottom: 0,
+            }}>
+              <input
+                type="checkbox"
+                checked={entry.current}
+                onChange={(event) => handleToggleCurrent(entry.id, event.target.checked)}
+                style={{
+                  margin: 0,
                 }}
               />
+              Currently working here
             </label>
           </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-            <input
-              type="checkbox"
-              checked={entry.current}
-              onChange={(event) => handleToggleCurrent(entry.id, event.target.checked)}
-            />
-            Currently working here
-          </label>
-
-          <label style={{ display: "block", marginBottom: "12px" }}>
-            Description
+          <div style={{ marginBottom: "12px", width: "100%" }}>
+            <label style={{
+              display: "block",
+              fontSize: "0.82rem",
+              color: "var(--color-text-secondary)",
+              marginBottom: "4px",
+              fontWeight: 500,
+            }}>
+              Description
+            </label>
             <textarea
               value={entry.description}
               onChange={(event) => handleFieldChange(entry.id, "description", event.target.value)}
-              rows="4"
-              style={{ width: "100%", marginTop: "6px", padding: "8px", border: "1px solid #ccc", borderRadius: "6px" }}
+              style={{
+                display: "block",
+                width: "100%",
+                boxSizing: "border-box",
+                minHeight: "80px",
+                resize: "vertical",
+                padding: "8px 12px",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "0.95rem",
+                fontFamily: "inherit",
+                color: "var(--color-text-primary)",
+                outline: "none",
+              }}
+              onFocus={(e) => e.target.style.border = "1px solid var(--color-accent)"}
+              onBlur={(e) => e.target.style.border = "1px solid var(--color-border)"}
             />
-          </label>
+          </div>
         </div>
       ))}
-    </section>
+    </div>
   );
 }
 

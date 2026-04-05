@@ -169,7 +169,7 @@ export function exportResumeAsJSON(id) {
     return false;
   }
 
-  const fileName = `${resume.name.replace(/[^a-zA-Z0-9-_ ]/g, "").trim() || "resume"}.json`;
+  const fileName = `${resume.name.trim().replace(/\s+/g, "_") || "resume"}.json`;
   const blob = new Blob([JSON.stringify(resume, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");

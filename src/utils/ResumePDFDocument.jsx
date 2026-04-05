@@ -64,6 +64,11 @@ const styles = StyleSheet.create({
   sectionEntry: {
     marginBottom: 8,
   },
+  entryLink: {
+    fontSize: 9,
+    color: '#1a73e8',
+    marginTop: 2,
+  },
 });
 
 function ResumePDFDocument({ resume }) {
@@ -189,6 +194,7 @@ function ResumePDFDocument({ resume }) {
                   <View style={{ marginTop: 4 }} key={entry.id}>
                     <Text style={styles.entryTitle}>{entry.entryTitle || 'Entry Title'}</Text>
                     {entry.description ? <Text style={styles.entryDescription}>{entry.description}</Text> : null}
+                    {entry.link ? <Link src={entry.link} style={styles.entryLink}>{entry.link}</Link> : null}
                   </View>
                 ))}
               </View>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getResumeById } from "../../store/resumeStore";
+import { getResumeById, exportResumeAsJSON } from "../../store/resumeStore";
 import { pdf } from "@react-pdf/renderer";
 import ResumePDFDocument from "../../utils/ResumePDFDocument";
 
@@ -111,23 +111,59 @@ function Preview({ resumeId, lastUpdated }) {
 
   return (
     <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <button
-        type="button"
-        onClick={handleExport}
-        disabled={exporting}
-        style={{
-          marginBottom: "16px",
-          padding: "10px 18px",
-          cursor: exporting ? "not-allowed" : "pointer",
-          borderRadius: "6px",
-          border: "1px solid #1a73e8",
-          backgroundColor: exporting ? "#6b8ef1" : "#1a73e8",
-          color: "#ffffff",
-          fontWeight: 700,
-        }}
-      >
-        {exporting ? "Exporting..." : "Export as PDF"}
-      </button>
+      <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
+        <button
+          type="button"
+          onClick={handleExport}
+          disabled={exporting}
+          style={{
+            background: "transparent",
+            border: "none",
+            color: "var(--color-accent)",
+            fontWeight: 600,
+            fontSize: "0.95rem",
+            cursor: "pointer",
+            padding: "6px 12px",
+            borderRadius: "var(--radius-sm)",
+            transition: "background 0.2s ease, color 0.2s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.background = "var(--color-accent)";
+            e.target.style.color = "white";
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.background = "transparent";
+            e.target.style.color = "var(--color-accent)";
+          }}
+        >
+          {exporting ? "Exporting..." : "Export as PDF"}
+        </button>
+        <button
+          type="button"
+          onClick={() => exportResumeAsJSON(resumeId)}
+          style={{
+            background: "transparent",
+            border: "none",
+            color: "var(--color-text-secondary)",
+            fontWeight: 600,
+            fontSize: "0.95rem",
+            cursor: "pointer",
+            padding: "6px 12px",
+            borderRadius: "var(--radius-sm)",
+            transition: "background 0.2s ease, color 0.2s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.background = "#5a6a65";
+            e.target.style.color = "white";
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.background = "transparent";
+            e.target.style.color = "var(--color-text-secondary)";
+          }}
+        >
+          Export as JSON
+        </button>
+      </div>
 
       <div
         id="resume-preview"
@@ -285,6 +321,11 @@ function Preview({ resumeId, lastUpdated }) {
                   <div key={entry.id} style={{ marginTop: "10px" }}>
                     <div style={{ fontWeight: 700 }}>{entry.entryTitle || "Entry Title"}</div>
                     {entry.description ? <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{entry.description}</p> : null}
+                    {entry.link ? (
+                      <a href={entry.link} target="_blank" rel="noreferrer" style={{ color: "var(--color-accent)", display: "inline-block", marginTop: "6px" }}>
+                        {entry.link}
+                      </a>
+                    ) : null}
                   </div>
                 ))}
               </div>
