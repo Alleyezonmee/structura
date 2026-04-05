@@ -111,9 +111,87 @@ function Editor({ resumeId }) {
   return (
     <section>
       {/* Step Indicator */}
-      <div style={{ marginBottom: "24px", textAlign: "center" }}>
-        <div style={{ fontSize: "1.1rem", fontWeight: "600", color: "var(--color-text-primary)", marginBottom: "8px" }}>
-          Step {currentStep + 1} of {steps.length} — {steps[currentStep].name}
+      <div style={{ marginBottom: "24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+          <button
+            type="button"
+            onClick={handlePrevious}
+            disabled={currentStep === 0}
+            style={{
+              width: "32px",
+              height: "32px",
+              borderRadius: "50%",
+              border: "2px solid var(--color-border)",
+              background: "transparent",
+              color: "var(--color-text-secondary)",
+              fontSize: "1.1rem",
+              cursor: currentStep === 0 ? "not-allowed" : "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transition: "background 0.2s ease, border-color 0.2s ease, color 0.2s ease",
+              opacity: currentStep === 0 ? 0.3 : 1,
+              pointerEvents: currentStep === 0 ? "none" : "auto",
+              paddingBottom: "4px",
+            }}
+            onMouseEnter={(e) => {
+              if (currentStep !== 0) {
+                e.target.style.background = "var(--color-accent)";
+                e.target.style.borderColor = "var(--color-accent)";
+                e.target.style.color = "white";
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (currentStep !== 0) {
+                e.target.style.background = "transparent";
+                e.target.style.borderColor = "var(--color-border)";
+                e.target.style.color = "var(--color-text-secondary)";
+              }
+            }}
+          >
+            &#60;
+          </button>
+          <div style={{ fontSize: "1.1rem", fontWeight: "600", color: "var(--color-text-primary)" }}>
+            Step {currentStep + 1} of {steps.length} — {steps[currentStep].name}
+          </div>
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={currentStep === steps.length - 1}
+            style={{
+              width: "32px",
+              height: "32px",
+              borderRadius: "50%",
+              border: "2px solid var(--color-border)",
+              background: "transparent",
+              color: "var(--color-text-secondary)",
+              fontSize: "1.1rem",
+              cursor: currentStep === steps.length - 1 ? "not-allowed" : "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transition: "background 0.2s ease, border-color 0.2s ease, color 0.2s ease",
+              opacity: currentStep === steps.length - 1 ? 0.3 : 1,
+              pointerEvents: currentStep === steps.length - 1 ? "none" : "auto",
+              paddingBottom: "4px",
+            }}
+            onMouseEnter={(e) => {
+              if (currentStep !== steps.length - 1) {
+                e.target.style.background = "var(--color-accent)";
+                e.target.style.borderColor = "var(--color-accent)";
+                e.target.style.color = "white";
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (currentStep !== steps.length - 1) {
+                e.target.style.background = "transparent";
+                e.target.style.borderColor = "var(--color-border)";
+                e.target.style.color = "var(--color-text-secondary)";
+              }
+            }}
+          >
+            &#x3E;
+          </button>
         </div>
         <div style={{ width: "100%", height: "4px", backgroundColor: "var(--color-border)", borderRadius: "2px" }}>
           <div
@@ -394,28 +472,6 @@ function Editor({ resumeId }) {
       ) : (
         steps[currentStep].component && React.createElement(steps[currentStep].component, { resumeId })
       )}
-
-      {/* Navigation Buttons */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: "32px", gap: "16px" }}>
-        <button
-          type="button"
-          className="btn"
-          onClick={handlePrevious}
-          disabled={currentStep === 0}
-          style={{ flex: 1 }}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={handleNext}
-          disabled={currentStep === steps.length - 1}
-          style={{ flex: 1 }}
-        >
-          Next
-        </button>
-      </div>
 
       <div aria-live="polite" style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
         {saved ? "Saved" : ""}

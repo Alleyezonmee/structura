@@ -194,7 +194,7 @@ function ResumePDFDocument({ resume }) {
                   <View style={{ marginTop: 4 }} key={entry.id}>
                     <Text style={styles.entryTitle}>{entry.entryTitle || 'Entry Title'}</Text>
                     {entry.description ? <Text style={styles.entryDescription}>{entry.description}</Text> : null}
-                    {entry.link ? <Link src={entry.link} style={styles.entryLink}>{entry.link}</Link> : null}
+                    {entry.link ? <Link src={entry.link} style={styles.link}>{entry.link}</Link> : null}
                   </View>
                 ))}
               </View>

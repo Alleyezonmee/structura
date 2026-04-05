@@ -71,6 +71,7 @@ function CustomSectionsManager({ resumeId }) {
             id: generateId(),
             entryTitle: "",
             description: "",
+            link: "",
           },
           ...(section.entries || []),
         ],

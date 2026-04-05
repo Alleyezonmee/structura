@@ -322,7 +322,12 @@ function Preview({ resumeId, lastUpdated }) {
                     <div style={{ fontWeight: 700 }}>{entry.entryTitle || "Entry Title"}</div>
                     {entry.description ? <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{entry.description}</p> : null}
                     {entry.link ? (
-                      <a href={entry.link} target="_blank" rel="noreferrer" style={{ color: "var(--color-accent)", display: "inline-block", marginTop: "6px" }}>
+                      <a
+                        href={entry.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ color: "var(--color-accent)", fontSize: "0.9rem", display: "inline-block", marginTop: "4px" }}
+                      >
                         {entry.link}
                       </a>
                     ) : null}
